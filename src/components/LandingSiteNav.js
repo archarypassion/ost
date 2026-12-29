@@ -7,11 +7,11 @@ import { Sun, Moon } from 'lucide-react';
 import { SITE_NAME } from '@/lib/tools-catalog';
 
 function navCurrent(pathname, href) {
-  if (href === '/tools/on-page-seo') {
-    return pathname.startsWith('/tools') ? 'page' : undefined;
+  if (href === '/') {
+    return pathname === '/' || pathname.startsWith('/tools') ? 'page' : undefined;
   }
-  if (href === '/directory') {
-    return pathname.startsWith('/directory') ? 'page' : undefined;
+  if (href === '/sectors') {
+    return pathname.startsWith('/sectors') ? 'page' : undefined;
   }
   return pathname === href ? 'page' : undefined;
 }
@@ -50,29 +50,38 @@ export default function LandingSiteNav() {
     <nav className="landing-nav">
       <div className="landing-nav-left">
         <Link href="/" className="landing-brand">
-          {SITE_NAME}
+          <span className="landing-brand-badge">AI</span>
+          <span>{SITE_NAME}</span>
         </Link>
         <div className="landing-nav-links">
-          <Link href="/tools/on-page-seo" aria-current={navCurrent(pathname, '/tools/on-page-seo')}>
-            Tools
+          <Link href="/" aria-current={navCurrent(pathname, '/')}>
+            50 AI Tools
           </Link>
-          <Link href="/directory" aria-current={navCurrent(pathname, '/directory')}>
-            Directory
+          <Link href="/sectors" aria-current={navCurrent(pathname, '/sectors')}>
+            Sectors
+          </Link>
+          <Link href="/alternatives" aria-current={navCurrent(pathname, '/alternatives')}>
+            Alternatives
+          </Link>
+          <Link href="/stacks" aria-current={navCurrent(pathname, '/stacks')}>
+            AI Stacks
           </Link>
           <Link href="/about" aria-current={navCurrent(pathname, '/about')}>
             About
           </Link>
-          <Link href="/contact" aria-current={navCurrent(pathname, '/contact')}>
-            Contact
-          </Link>
         </div>
       </div>
       <div className="landing-nav-right">
-        <button type="button" className="theme-toggle-btn" onClick={toggleTheme} aria-label="Toggle theme">
+        <button
+          type="button"
+          className="theme-toggle-btn"
+          onClick={toggleTheme}
+          aria-label="Toggle theme"
+        >
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>
-        <Link href="/tools/on-page-seo" className="nav-cta">
-          Open Tools
+        <Link href="/sectors/huggingface-ecosystem" className="nav-cta">
+          Hugging Face Hub
         </Link>
       </div>
     </nav>

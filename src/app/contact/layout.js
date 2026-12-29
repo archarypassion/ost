@@ -1,8 +1,8 @@
 import { SITE_NAME } from '@/lib/tools-catalog';
 
 export const metadata = {
-  title: 'Contact',
-  description: `Contact ${SITE_NAME} for help, tool feedback, open-source submissions, or privacy-related requests.`,
+  title: 'Contact & Submit an AI Tool',
+  description: `Contact ${SITE_NAME} to suggest an open-source AI tool, report an outdated repo/license, or ask privacy questions.`,
   alternates: { canonical: '/contact' },
 };
 

@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { getSiteUrl, SITE_NAME, SITE_TAGLINE } from "@/lib/tools-catalog";
+import ConsentBanner from "@/components/ConsentBanner";
 
 const dmSans = DM_Sans({ subsets: ["latin"] });
 
@@ -19,24 +20,25 @@ export const metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description:
-    "Free, fast, accurate SEO tools — sitemap checker, robots tester, on-page audit, " +
-    "schema validator, redirect tracer, page speed and more. No sign-up required.",
+    "Explore 50 in-depth open-source AI tools and Hugging Face projects — local LLM inference (Ollama, vLLM, llama.cpp), fine-tuning (Unsloth, PEFT, TRL), AI agents, RAG, image/video diffusion, and voice AI.",
   applicationName: SITE_NAME,
   keywords: [
-    "SEO tools",
-    "sitemap checker",
-    "robots.txt tester",
-    "on-page SEO audit",
-    "schema validator",
-    "meta tag checker",
-    "open graph checker",
-    "redirect checker",
-    "broken link checker",
-    "page speed",
-    "gzip checker",
-    "SSL checker",
-    "WHOIS",
-    "DNS lookup",
+    "open source AI tools",
+    "hugging face open source tools",
+    "best open source LLM tools",
+    "ollama",
+    "vllm",
+    "llama.cpp",
+    "hugging face transformers",
+    "hugging face diffusers",
+    "unsloth fine tuning",
+    "open webui",
+    "comfyui",
+    "dify",
+    "smolagents",
+    "qdrant",
+    "docling",
+    "self hosted AI",
   ],
   authors: [{ name: SITE_NAME }],
   other: {
@@ -45,16 +47,16 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_NAME} — 50 Detailed Open-Source AI Tools`,
     description:
-      "A complete suite of SEO and webmaster tools that run in your browser.",
+      "In-depth guides, VRAM specs, Hugging Face Hub compatibility, and install commands for 50 top open-source AI tools.",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_NAME} — 50 Detailed Open-Source AI Tools`,
     description:
-      "A complete suite of SEO and webmaster tools that run in your browser.",
+      "In-depth guides, VRAM specs, Hugging Face Hub compatibility, and install commands for 50 top open-source AI tools.",
   },
   robots: {
     index: true,
@@ -66,7 +68,6 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
-  // Site-verification meta tags.
   verification: {
     google: googleVerification || undefined,
     other: {
@@ -79,13 +80,10 @@ export const metadata = {
   },
 };
 
-import ConsentBanner from "@/components/ConsentBanner";
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="light" className={dmSans.className}>
       <head>
-        {/* Google Consent Mode v2 Default Initialization */}
         <script
           id="google-consent-mode-init"
           dangerouslySetInnerHTML={{
@@ -122,10 +120,8 @@ export default function RootLayout({ children }) {
       <body suppressHydrationWarning>
         {children}
 
-        {/* Global Google-Certified CMP & GDPR Consent Banner */}
         <ConsentBanner />
 
-        {/* Google AdSense loader — only injected when an AdSense client ID is configured. */}
         {adsenseClient && (
           <Script
             id="adsbygoogle-init"

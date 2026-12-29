@@ -14,67 +14,46 @@ export default function TermsPage() {
         <p>Last updated: {LEGAL_LAST_UPDATED}</p>
 
         <p>
-          These terms govern your access to and use of {SITE_NAME}. If you do not agree, do not use
-          the site.
+          These terms govern your use of {SITE_NAME}. By accessing the site, you agree to these
+          terms.
         </p>
 
-        <h2>1. The service</h2>
+        <h2>1. Informational Directory</h2>
         <p>
-          {SITE_NAME} provides informational tools and reports. Outputs depend on live or cached data
-          from the open web and may be incomplete or outdated. See our{' '}
-          <Link href="/disclaimer" style={{ color: 'var(--accent-color, #1A73E8)' }}>
+          {SITE_NAME} is an informational directory documenting third-party open-source AI tools,
+          models, and libraries. Software licenses, hardware requirements, and API behavior are
+          controlled by each upstream maintainer and may change over time. See our{' '}
+          <Link href="/disclaimer" style={{ color: 'var(--accent-color)' }}>
             Disclaimer
-          </Link>{' '}
-          for important limitations.
+          </Link>
+          .
         </p>
 
-        <h2>2. Acceptable use</h2>
-        <p>You agree not to:</p>
+        <h2>2. Acceptable Use</h2>
         <ul>
-          <li>Use the site in any way that violates applicable law;</li>
-          <li>Attempt to disrupt, overload, or reverse engineer the service or its infrastructure;</li>
-          <li>Use automated means to scrape or hammer endpoints in a way that degrades service for others;</li>
-          <li>Submit illegal content or use the tools to harass third parties.</li>
+          <li>Do not use the website in violation of applicable laws.</li>
+          <li>Do not attempt to disrupt, overload, or abuse hosting infrastructure.</li>
+          <li>Do not scrape or mirror site content in bulk in a way that degrades availability.</li>
         </ul>
-        <p>We may suspend or block access when we reasonably believe these rules are being broken.</p>
 
-        <h2>3. Intellectual property</h2>
+        <h2>3. Intellectual Property</h2>
         <p>
-          The site layout, branding, text, and software are owned by us or our licensors. You may not
-          copy or redistribute the codebase or substantial parts of the UI without permission, except
-          where allowed by law.
+          Original site copy, curation, and UI design belong to {SITE_NAME}. Third-party project
+          names, trademarks, and open-source software belong to their respective owners and
+          contributors.
         </p>
 
-        <h2>4. Disclaimer of warranties</h2>
+        <h2>4. Limitation of Liability</h2>
         <p>
-          The service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo; without warranties
-          of any kind, express or implied, including merchantability, fitness for a particular purpose,
-          and non-infringement, to the fullest extent permitted by law.
+          The site is provided &ldquo;as is&rdquo; without warranties of any kind. To the fullest
+          extent permitted by law, {SITE_NAME} is not liable for damages arising from installing,
+          deploying, or relying on third-party AI software listed in this directory.
         </p>
 
-        <h2>5. Limitation of liability</h2>
+        <h2>5. Contact</h2>
         <p>
-          To the fullest extent permitted by law, {SITE_NAME} and its operators are not liable for any
-          indirect, incidental, special, consequential, or punitive damages, or for any loss of profits,
-          data, or goodwill, arising from your use of the site or reliance on tool output.
-        </p>
-
-        <h2>6. Indemnity</h2>
-        <p>
-          You agree to defend and indemnify us against claims arising from your misuse of the service
-          or violation of these terms, to the extent permitted by law.
-        </p>
-
-        <h2>7. Changes</h2>
-        <p>
-          We may modify these terms at any time. Material changes will be reflected by updating the
-          date above. Your continued use after changes constitutes acceptance of the new terms.
-        </p>
-
-        <h2>8. Contact</h2>
-        <p>
-          Questions about these terms:{' '}
-          <a href={mailLegal} style={{ color: 'var(--accent-color, #1A73E8)' }}>
+          Questions:{' '}
+          <a href={mailLegal} style={{ color: 'var(--accent-color)' }}>
             {CONTACT_EMAIL}
           </a>
           .

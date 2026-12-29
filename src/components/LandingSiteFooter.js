@@ -3,20 +3,20 @@
 import Link from 'next/link';
 import { CONTACT_EMAIL, SITE_NAME } from '@/lib/tools-catalog';
 
-const FOOTER_DIAGNOSTIC_TOOLS = [
-  { slug: 'on-page-seo', name: 'On-Page SEO Checker' },
-  { slug: 'mobile-friendly', name: 'Mobile Friendly Test' },
-  { slug: 'schema-checker', name: 'Schema Markup Checker' },
-  { slug: 'sitemap-checker', name: 'XML Sitemap Checker' },
-  { slug: 'ssl-checker', name: 'SSL Certificate Checker' },
+const FEATURED_AI_TOOLS = [
+  { slug: 'transformers', name: 'Hugging Face Transformers' },
+  { slug: 'ollama', name: 'Ollama' },
+  { slug: 'vllm', name: 'vLLM' },
+  { slug: 'comfyui', name: 'ComfyUI' },
+  { slug: 'smolagents', name: 'Hugging Face smolagents' },
 ];
 
-const FOOTER_DIRECTORY_LINKS = [
-  { href: '/directory', label: 'Open Source Directory' },
-  { href: '/directory/alternatives', label: 'SaaS Alternatives Matrix' },
-  { href: '/directory/sector/ai-llms', label: 'Local AI & LLMs' },
-  { href: '/directory/sector/cloud-devops', label: 'Cloud & DevOps' },
-  { href: '/directory/sector/databases', label: 'Open-Source Databases' },
+const FEATURED_SECTORS = [
+  { href: '/sectors/huggingface-ecosystem', label: 'Hugging Face Ecosystem' },
+  { href: '/sectors/inference-gateways', label: 'Local LLM Inference' },
+  { href: '/sectors/fine-tuning-optimization', label: 'Fine-Tuning & QLoRA' },
+  { href: '/alternatives', label: 'SaaS AI Alternatives' },
+  { href: '/stacks', label: 'Curated AI Blueprints' },
 ];
 
 export default function LandingSiteFooter() {
@@ -24,54 +24,35 @@ export default function LandingSiteFooter() {
     <footer className="landing-footer">
       <div className="footer-top">
         <div className="footer-col">
-          <h4>SEO &amp; Web Tools</h4>
-          {FOOTER_DIAGNOSTIC_TOOLS.map((t) => (
+          <h4>Top Open-Source AI Tools</h4>
+          {FEATURED_AI_TOOLS.map((t) => (
             <Link key={t.slug} href={`/tools/${t.slug}`}>
               {t.name}
             </Link>
           ))}
         </div>
         <div className="footer-col">
-          <h4>Open Source Directory</h4>
-          {FOOTER_DIRECTORY_LINKS.map((item) => (
+          <h4>Browse Categories</h4>
+          {FEATURED_SECTORS.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </div>
         <div className="footer-col">
-          <h4>Company</h4>
+          <h4>Site &amp; Legal</h4>
           <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          <Link href="/contact">Submit an AI Tool</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Service</Link>
           <Link href="/disclaimer">Disclaimer</Link>
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof window !== 'undefined') {
-                window.dispatchEvent(new Event('open-consent-settings'));
-              }
-            }}
-            style={{
-              background: 'none',
-              border: 'none',
-              padding: 0,
-              color: 'var(--text-secondary)',
-              cursor: 'pointer',
-              textAlign: 'left',
-              font: 'inherit',
-              fontSize: '0.875rem',
-            }}
-          >
-            Cookie Preferences
-          </button>
-          <a href={`mailto:${CONTACT_EMAIL}`}>Help: {CONTACT_EMAIL}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>Contact: {CONTACT_EMAIL}</a>
         </div>
       </div>
       <div className="footer-bottom">
         <span>
-          © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+          © {new Date().getFullYear()} {SITE_NAME} — Open-Source AI Tools &amp; Hugging Face Hub
+          Directory.
         </span>
         <div className="footer-bottom-links">
           <Link href="/privacy">Privacy</Link>

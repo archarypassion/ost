@@ -1,10 +1,21 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { ShieldCheck, Settings, X, Check, Cookie, Lock } from 'lucide-react';
 
 const CONSENT_STORAGE_KEY = 'ost_user_consent_v2';
+
+function applyGtagConsent(prefs) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', {
+      ad_storage: prefs.marketing ? 'granted' : 'denied',
+      ad_user_data: prefs.marketing ? 'granted' : 'denied',
+      ad_personalization: prefs.personalization ? 'granted' : 'denied',
+      analytics_storage: prefs.analytics ? 'granted' : 'denied',
+    });
+  }
+}
 
 export default function ConsentBanner() {
   const [showBanner, setShowBanner] = useState(false);
@@ -17,29 +28,27 @@ export default function ConsentBanner() {
   });
 
   useEffect(() => {
-    // Check if user already consented
     const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
     if (!stored) {
-      // Delay display slightly for smooth entrance
       const timer = setTimeout(() => setShowBanner(true), 800);
       return () => clearTimeout(timer);
-    } else {
-      try {
-        const parsed = JSON.parse(stored);
-        applyGtagConsent(parsed);
-      } catch {}
     }
+    try {
+      const parsed = JSON.parse(stored);
+      applyGtagConsent(parsed);
+    } catch {}
   }, []);
 
-  // Listen for global custom event to reopen consent settings from footer
   useEffect(() => {
     const handleOpenSettings = () => {
-      // If Google Funding Choices CMP is present, trigger its revocation dialog
-      if (typeof window !== 'undefined' && window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
+      if (
+        typeof window !== 'undefined' &&
+        window.googlefc &&
+        typeof window.googlefc.showRevocationMessage === 'function'
+      ) {
         window.googlefc.showRevocationMessage();
         return;
       }
-      // Otherwise open native 3-choice certified CMP preferences modal
       setShowModal(true);
       setShowBanner(false);
     };
@@ -48,18 +57,7 @@ export default function ConsentBanner() {
     return () => window.removeEventListener('open-consent-settings', handleOpenSettings);
   }, []);
 
-  const applyGtagConsent = (prefs) => {
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        ad_storage: prefs.marketing ? 'granted' : 'denied',
-        ad_user_data: prefs.marketing ? 'granted' : 'denied',
-        ad_personalization: prefs.personalization ? 'granted' : 'denied',
-        analytics_storage: prefs.analytics ? 'granted' : 'denied',
-      });
-    }
-  };
-
-  const handleAcceptAll = () => {
+  const handleAcceptAll = useCallback(() => {
     const fullConsent = {
       necessary: true,
       analytics: true,
@@ -71,9 +69,9 @@ export default function ConsentBanner() {
     applyGtagConsent(fullConsent);
     setShowBanner(false);
     setShowModal(false);
-  };
+  }, []);
 
-  const handleRejectAll = () => {
+  const handleRejectAll = useCallback(() => {
     const minimalConsent = {
       necessary: true,
       analytics: false,
@@ -85,9 +83,9 @@ export default function ConsentBanner() {
     applyGtagConsent(minimalConsent);
     setShowBanner(false);
     setShowModal(false);
-  };
+  }, []);
 
-  const handleSavePreferences = () => {
+  const handleSavePreferences = useCallback(() => {
     const customConsent = {
       ...preferences,
       necessary: true,
@@ -97,13 +95,12 @@ export default function ConsentBanner() {
     applyGtagConsent(customConsent);
     setShowModal(false);
     setShowBanner(false);
-  };
+  }, [preferences]);
 
   if (!showBanner && !showModal) return null;
 
   return (
     <>
-      {/* ── Fixed Bottom 3-Choice Consent Banner (GDPR / UK / Swiss Compliant) ── */}
       {showBanner && !showModal && (
         <div
           role="dialog"
@@ -129,7 +126,19 @@ export default function ConsentBanner() {
         >
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(59, 130, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--lv2-blue-light)' }}>
+              <div
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '10px',
+                  background: 'rgba(59, 130, 246, 0.15)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  color: 'var(--lv2-blue-light)',
+                }}
+              >
                 <Cookie size={22} />
               </div>
               <div>
@@ -137,8 +146,11 @@ export default function ConsentBanner() {
                   We Value Your Privacy &amp; Data Choices
                 </h3>
                 <p style={{ fontSize: '0.875rem', lineHeight: 1.55, margin: 0, color: 'var(--text-secondary)' }}>
-                  We and our Google-certified advertising partners use cookies and device identifiers to provide our free open-source SEO diagnostics, measure audience traffic, and deliver personalized or non-personalized advertisements under EEA, UK, and Swiss GDPR data protection standards.
-                  Read our <Link href="/privacy" style={{ color: 'var(--lv2-blue-light)', textDecoration: 'underline' }}>Privacy Policy</Link> for details.
+                  We and our advertising partners use cookies and device identifiers to operate our free open-source AI tools directory, measure traffic, and serve ads under EEA, UK, and Swiss privacy standards. Read our{' '}
+                  <Link href="/privacy" style={{ color: 'var(--lv2-blue-light)', textDecoration: 'underline' }}>
+                    Privacy Policy
+                  </Link>{' '}
+                  for details.
                 </p>
               </div>
             </div>
@@ -153,12 +165,24 @@ export default function ConsentBanner() {
             </button>
           </div>
 
-          {/* 3 Choices: Consent, Do Not Consent, Manage Options */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', justifyContent: 'flex-end', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color)' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.65rem',
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+              paddingTop: '0.5rem',
+              borderTop: '1px solid var(--border-color)',
+            }}
+          >
             <button
               type="button"
               className="lv2-btn-ghost"
-              onClick={() => { setShowModal(true); setShowBanner(false); }}
+              onClick={() => {
+                setShowModal(true);
+                setShowBanner(false);
+              }}
               style={{ padding: '0.5rem 1.1rem', fontSize: '0.8125rem' }}
             >
               <Settings size={14} style={{ display: 'inline', marginRight: '6px' }} />
@@ -187,7 +211,6 @@ export default function ConsentBanner() {
         </div>
       )}
 
-      {/* ── Granular Manage Options Modal ── */}
       {showModal && (
         <div
           role="dialog"
@@ -224,7 +247,9 @@ export default function ConsentBanner() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <ShieldCheck size={24} color="var(--lv2-blue-light)" />
-                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>Consent Management Platform (CMP)</h3>
+                <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
+                  Privacy &amp; Cookie Preferences
+                </h3>
               </div>
               <button
                 type="button"
@@ -236,12 +261,11 @@ export default function ConsentBanner() {
             </div>
 
             <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.5 }}>
-              Customize your privacy preferences below. We respect your right to privacy in accordance with GDPR, UK GDPR, and Swiss FADP.
+              Customize your privacy preferences below in accordance with GDPR, UK GDPR, and Swiss FADP.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {/* Strictly Necessary */}
-              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.1)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
+              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.08)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                   <strong style={{ fontSize: '0.9375rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <Lock size={15} color="#10B981" /> Strictly Necessary Cookies
@@ -251,12 +275,11 @@ export default function ConsentBanner() {
                   </span>
                 </div>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                  Required for site navigation, theme preferences, and security token protection. Cannot be switched off.
+                  Required for site navigation, theme preferences, and security. Cannot be switched off.
                 </p>
               </div>
 
-              {/* Analytics & Performance */}
-              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.1)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
+              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.08)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                   <strong style={{ fontSize: '0.9375rem' }}>Analytics &amp; Performance</strong>
                   <input
@@ -267,12 +290,11 @@ export default function ConsentBanner() {
                   />
                 </div>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                  Allows us to count visits and traffic sources to measure and improve our tool speeds and reliability.
+                  Allows us to count visits and understand which AI tools and categories are most helpful.
                 </p>
               </div>
 
-              {/* Advertising & Marketing */}
-              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.1)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
+              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.08)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                   <strong style={{ fontSize: '0.9375rem' }}>Advertising &amp; Google AdSense</strong>
                   <input
@@ -283,12 +305,11 @@ export default function ConsentBanner() {
                   />
                 </div>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                  Enables Google-certified advertising partners to store cookie tokens to serve relevant ads that keep this platform free.
+                  Enables Google-certified advertising partners to serve ads that keep this directory free.
                 </p>
               </div>
 
-              {/* Personalization */}
-              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.1)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
+              <div style={{ padding: '1rem', background: 'rgba(0,0,0,0.08)', border: '1px solid var(--border-color)', borderRadius: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
                   <strong style={{ fontSize: '0.9375rem' }}>Personalized Ad Experiences</strong>
                   <input
@@ -299,7 +320,7 @@ export default function ConsentBanner() {
                   />
                 </div>
                 <p style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', margin: 0 }}>
-                  Allows Google AdSense to personalize ads based on past user search and browsing history.
+                  Allows Google AdSense to personalize ads based on browsing preferences.
                 </p>
               </div>
             </div>

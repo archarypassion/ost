@@ -1,91 +1,89 @@
-import { getToolBySlug, getSiteUrl, SITE_NAME } from '@/lib/tools-catalog';
+import { getAiToolBySlug, getSiteUrl, SITE_NAME } from '@/lib/tools-catalog';
 
-function buildSearchTitle(toolName) {
-  const lower = toolName.toLowerCase();
-  if (lower.startsWith('free ')) return toolName;
-  if (toolName.length <= 28 && !lower.includes('online')) {
-    return `Free ${toolName} Online`;
-  }
-  return `Free ${toolName}`;
-}
+export function buildAiToolMetadata(slug) {
+  const tool = getAiToolBySlug(slug);
+  if (!tool) return { title: 'AI Tool Not Found' };
 
-/**
- * Build Next.js Metadata for a tool page (/tools/[slug]).
- * @param {string} slug
- */
-export function buildToolMetadata(slug) {
-  const tool = getToolBySlug(slug);
-  if (!tool) return {};
-
-  const description = tool.metaDescription || tool.description;
-  const title = buildSearchTitle(tool.name);
-  const path = `/tools/${slug}`;
+  const path = `/tools/${tool.slug}`;
   const url = `${getSiteUrl()}${path}`;
+  const title = `${tool.name} — Open-Source AI Guide, Install & Hugging Face Specs`;
+  const description = `${tool.name} (${tool.license}): ${tool.tagline} Hardware VRAM specs, Hugging Face integration, install & Docker commands, quickstart code, and trade-offs.`;
 
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} · ${SITE_NAME}`,
+      title: `${tool.name} · ${SITE_NAME}`,
       description,
       url,
-      type: 'website',
+      type: 'article',
       siteName: SITE_NAME,
       images: [
         {
           url: '/opengraph-image',
           width: 1200,
           height: 630,
-          alt: `${title} · ${SITE_NAME}`,
+          alt: `${tool.name} · ${SITE_NAME}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} · ${SITE_NAME}`,
-      description,
+      title: `${tool.name} · ${SITE_NAME}`,
+      description: tool.tagline,
       images: ['/opengraph-image'],
     },
   };
 }
 
-/**
- * Build WebApplication + BreadcrumbList JSON-LD for a live tool page (/tools/[slug]).
- * @param {string} slug
- */
-export function buildToolJsonLd(slug) {
-  const tool = getToolBySlug(slug);
+export function buildAiToolJsonLd(tool) {
   if (!tool) return null;
-
   const siteUrl = getSiteUrl();
-  const pageUrl = `${siteUrl}/tools/${slug}`;
+  const pageUrl = `${siteUrl}/tools/${tool.slug}`;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebApplication',
+        '@type': 'SoftwareApplication',
         name: tool.name,
-        description: tool.metaDescription || tool.description,
-        url: pageUrl,
-        applicationCategory: 'DeveloperApplication',
-        operatingSystem: 'Any (Web Browser)',
-        browserRequirements: 'Requires JavaScript',
+        applicationCategory: tool.sector,
+        operatingSystem: tool.deployment.join(', '),
+        softwareVersion: `Released ${tool.releaseYear}`,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
         },
-        featureList: tool.group,
+        description: tool.shortDescription,
+        license: tool.license,
+        url: pageUrl,
+        sameAs: [tool.website, tool.githubRepo, tool.huggingfaceUrl].filter(Boolean),
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: tool.group, item: `${siteUrl}/#tools` },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: tool.sector,
+            item: `${siteUrl}/sectors/${tool.sectorSlug}`,
+          },
           { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl },
         ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: (tool.faqs || []).map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
+          },
+        })),
       },
     ],
   };

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LegalPageShell from '@/components/LegalPageShell';
 import { CONTACT_EMAIL, LEGAL_LAST_UPDATED, SITE_NAME } from '@/lib/tools-catalog';
 
-const mailHelp = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${SITE_NAME} — disclaimer question`)}`;
+const mailHelp = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${SITE_NAME} — disclaimer`)}`;
 
 export default function DisclaimerPage() {
   return (
@@ -13,49 +13,37 @@ export default function DisclaimerPage() {
         <h1>Disclaimer</h1>
         <p>Last updated: {LEGAL_LAST_UPDATED}</p>
 
-        <h2>General</h2>
+        <h2>General Information Only</h2>
         <p>
-          The information, scores, and diagnostics provided by {SITE_NAME} are for general informational
-          purposes only. We make reasonable efforts to keep tools accurate and up to date, but we do not
-          guarantee that any result is complete, correct, or suitable for your situation.
+          Technical guides, installation commands, hardware estimates, and license notes on{' '}
+          {SITE_NAME} are provided for educational and informational purposes only. Upstream AI
+          repositories evolve rapidly; always verify current installation steps, security
+          advisories, and license obligations directly in the official repository before deploying
+          to production.
         </p>
 
-        <h2>Not professional advice</h2>
+        <h2>Open-Source &amp; Model Licensing</h2>
         <p>
-          Nothing on this site is legal, financial, or tailored professional SEO advice. Search engines
-          change their systems frequently; a passing check today does not guarantee rankings, indexation,
-          or compliance tomorrow. Always verify critical decisions with qualified professionals and
-          official documentation (for example Google Search Central).
+          We categorize tools (e.g., Permissive, Copyleft, Source-Available) to help developers
+          navigate choices quickly, but nothing on this site constitutes legal advice. Note also
+          that a permissive library (such as Apache-2.0 Transformers or Diffusers) may download model
+          weights from Hugging Face Hub governed by separate model-specific licenses.
         </p>
 
-        <h2>Third-party data and live checks</h2>
+        <h2>No Warranty</h2>
         <p>
-          Many tools fetch or analyze third-party URLs, DNS, certificates, or HTTP responses. Results
-          depend on network conditions, caching, geo routing, robots rules, and the target site&apos;s
-          behaviour. We are not responsible for actions you take based on tool output, or for outages or
-          changes on sites you analyze.
-        </p>
-
-        <h2>No warranty</h2>
-        <p>
-          The service is provided &ldquo;as is&rdquo; without warranties of any kind, to the fullest
-          extent permitted by law. See also our{' '}
-          <Link href="/terms" style={{ color: 'var(--accent-color, #1A73E8)' }}>
+          All content is provided &ldquo;as is&rdquo; without warranties of completeness or fitness
+          for a particular purpose. See our{' '}
+          <Link href="/terms" style={{ color: 'var(--accent-color)' }}>
             Terms of Service
           </Link>
           .
         </p>
 
-        <h2>Advertising</h2>
-        <p>
-          If ads are displayed, they are served by third-party networks. We do not endorse advertised
-          products or services by virtue of their appearance on {SITE_NAME}.
-        </p>
-
         <h2>Contact</h2>
         <p>
-          For clarifications, email{' '}
-          <a href={mailHelp} style={{ color: 'var(--accent-color, #1A73E8)' }}>
+          Report outdated information via{' '}
+          <a href={mailHelp} style={{ color: 'var(--accent-color)' }}>
             {CONTACT_EMAIL}
           </a>
           .

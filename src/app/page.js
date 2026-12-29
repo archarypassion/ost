@@ -1,27 +1,28 @@
-import HomeClient from '@/components/HomeClient';
-import { SITE_NAME, TOOLS, getSiteUrl } from '@/lib/tools-catalog';
-import { getDatabaseStats } from '@/lib/database';
+import LandingSiteNav from '@/components/LandingSiteNav';
+import LandingSiteFooter from '@/components/LandingSiteFooter';
+import AiHubExplorer from '@/components/AiHubExplorer';
+import { AI_TOOLS, getAiDirectoryStats, getSiteUrl, SITE_NAME } from '@/lib/tools-catalog';
 
-const dirStats = getDatabaseStats();
+const stats = getAiDirectoryStats();
 
 export const metadata = {
   title: {
-    absolute: `Free SEO Tools, Web Diagnostics & Open Source Directory · ${SITE_NAME}`,
+    absolute: `50 Best Open-Source AI Tools & Hugging Face Guide · ${SITE_NAME}`,
   },
-  description: `Run ${TOOLS.length} free SEO, SSL, DNS, and developer utilities online with zero sign-up — plus browse ${dirStats.totalTools} curated open-source self-hosted alternatives.`,
+  description: `Explore ${stats.totalTools} curated open-source AI tools across ${stats.totalSectors} categories — Hugging Face frameworks, local LLM inference (Ollama, vLLM, llama.cpp), fine-tuning, AI agents, RAG, image/video & voice AI.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
-    title: `Free SEO Tools & Open Source Software Directory · ${SITE_NAME}`,
-    description: `Audit indexation, on-page SEO, SSL, schema, and DNS instantly — and explore ${dirStats.totalTools} open-source alternatives to commercial SaaS.`,
+    title: `50 Open-Source AI Tools & Hugging Face Projects · ${SITE_NAME}`,
+    description: `Detailed guides, VRAM hardware specs, Hugging Face Hub compatibility, and install snippets for 50 open-source AI tools.`,
     url: getSiteUrl(),
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `Free SEO Tools & Open Source Directory · ${SITE_NAME}`,
-    description: `${TOOLS.length} instant SEO & web utilities + ${dirStats.totalTools} open-source software guides.`,
+    title: `50 Open-Source AI Tools · ${SITE_NAME}`,
+    description: `Detailed technical specs, Hugging Face Hub links & install commands for 50 open-source AI projects.`,
     images: ['/opengraph-image'],
   },
 };
@@ -38,21 +39,28 @@ export default function HomePage() {
         description: metadata.description,
       },
       {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: siteUrl,
-        email: 'sourabhmalame@gmail.com',
+        '@type': 'ItemList',
+        name: '50 Curated Open-Source AI Tools',
+        numberOfItems: AI_TOOLS.length,
+        itemListElement: AI_TOOLS.slice(0, 15).map((t, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: t.name,
+          url: `${siteUrl}/tools/${t.slug}`,
+        })),
       },
     ],
   };
 
   return (
-    <>
+    <div className="landing-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomeClient />
-    </>
+      <LandingSiteNav />
+      <AiHubExplorer />
+      <LandingSiteFooter />
+    </div>
   );
 }

@@ -2,59 +2,54 @@
 
 import Link from 'next/link';
 import LegalPageShell from '@/components/LegalPageShell';
-import { SITE_NAME, TOOLS } from '@/lib/tools-catalog';
-import { getDatabaseStats } from '@/lib/database';
+import { getAiDirectoryStats, SITE_NAME } from '@/lib/tools-catalog';
 
 export default function AboutPage() {
-  const dirStats = getDatabaseStats();
+  const stats = getAiDirectoryStats();
 
   return (
     <LegalPageShell>
       <article className="tool-article" style={{ width: '100%' }}>
         <h1>About {SITE_NAME}</h1>
         <p>
-          {SITE_NAME} brings together two developer-focused resources under one fast platform: a
-          suite of <strong>{TOOLS.length} free technical SEO &amp; web diagnostics tools</strong>{' '}
-          and a curated <strong>Open Source Software Directory</strong> featuring{' '}
-          {dirStats.totalTools} self-hosted projects across {dirStats.totalSectors} technology
-          sectors.
+          {SITE_NAME} is an independent open-source AI engineering directory indexing{' '}
+          <strong>{stats.totalTools} verified open-source AI projects</strong> across{' '}
+          {stats.totalSectors} categories — from Hugging Face foundational libraries and local LLM
+          inference engines to fine-tuning suites, RAG frameworks, autonomous coding agents, and
+          multimodal voice/video models.
         </p>
 
-        <h2>1. Live Web &amp; SEO Diagnostics</h2>
+        <h2>What Every Tool Page Covers</h2>
         <p>
-          Our browser and server diagnostic utilities cover indexation, on-page signals, links and
-          redirects, performance, SSL/TLS handshakes, DNS propagation, and everyday developer tasks
-          (JSON formatting, regex testing, UUID generation) — with no sign-up required.
+          Instead of shallow one-sentence summaries, every project entry documents real architecture
+          highlights, Hugging Face Hub compatibility, hardware VRAM and RAM requirements, verified
+          open-source licensing terms, working install and quickstart snippets, and honest
+          engineering trade-offs.
         </p>
 
-        <h2>2. Open Source Software Directory</h2>
+        <h2>Why Open-Source AI</h2>
         <p>
-          Our directory documents leading free and open-source software alongside Docker quickstart
-          commands, licensing models, tech stacks, and side-by-side comparisons against proprietary
-          SaaS platforms.
+          Open-weights models and open-source AI tooling empower developers and organizations to run
+          models privately on their own hardware, inspect training and inference code, avoid
+          unpredictable SaaS pricing, and retain full control over proprietary data.
         </p>
 
-        <h2>What we believe</h2>
+        <h2>Suggest a Project or Update</h2>
         <p>
-          Web tooling should be transparent: you should see exactly what was measured, what was
-          inferred, and how open-source software gives teams full control without vendor lock-in.
-        </p>
-
-        <h2>Get in touch</h2>
-        <p>
-          For help, feedback, or open-source project submissions, visit our{' '}
-          <Link href="/contact" style={{ color: 'var(--accent-color, #1A73E8)' }}>
-            Contact
-          </Link>{' '}
-          page.
+          Notice a license change, updated repo link, or an active open-source AI tool missing from
+          our list? Reach out on our{' '}
+          <Link href="/contact" style={{ color: 'var(--accent-color)' }}>
+            Contact page
+          </Link>
+          .
         </p>
 
         <p style={{ marginTop: '2rem', display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
-          <Link href="/tools/on-page-seo" style={{ color: 'var(--accent-color, #1A73E8)' }}>
-            Browse {TOOLS.length} SEO &amp; Web Tools →
+          <Link href="/" style={{ color: 'var(--accent-color)', fontWeight: 600 }}>
+            Explore All 50 AI Tools →
           </Link>
-          <Link href="/directory" style={{ color: 'var(--accent-color, #1A73E8)' }}>
-            Explore Open Source Directory →
+          <Link href="/sectors/huggingface-ecosystem" style={{ color: 'var(--accent-color)', fontWeight: 600 }}>
+            Hugging Face Ecosystem →
           </Link>
         </p>
       </article>
