@@ -18,7 +18,20 @@ export default function Header({ toggleSidebar }) {
           <span>{SITE_NAME}</span>
         </Link>
       </div>
-      <div className="header-right">
+      <div className="header-right" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <Link
+          href="/directory"
+          style={{
+            fontSize: '0.84rem',
+            fontWeight: 600,
+            color: 'var(--accent-color, #1A73E8)',
+            textDecoration: 'none',
+            padding: '6px 10px',
+            borderRadius: '6px',
+          }}
+        >
+          Open Source Directory
+        </Link>
         <button
           className="theme-toggle-btn"
           onClick={toggleTheme}

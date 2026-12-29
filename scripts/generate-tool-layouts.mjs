@@ -1,23 +1,35 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { TOOLS } from '../src/lib/tools-catalog.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function layoutContent(slug) {
   return [
-    "import { buildToolMetadata } from '@/lib/tool-metadata';",
+    "import { buildToolMetadata, buildToolJsonLd } from '@/lib/tool-metadata';",
     '',
     `export const metadata = buildToolMetadata('${slug}');`,
     '',
     'export default function ToolLayout({ children }) {',
-    '  return children;',
+    `  const jsonLd = buildToolJsonLd('${slug}');`,
+    '  return (',
+    '    <>',
+    '      {jsonLd && (',
+    '        <script',
+    '          type="application/ld+json"',
+    '          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}',
+    '        />',
+    '      )}',
+    '      {children}',
+    '    </>',
+    '  );',
     '}',
     '',
   ].join('\n');
 }
 
+let written = 0;
 for (const tool of TOOLS) {
   const dir = path.join(root, 'src', 'app', 'tools', tool.slug);
   const file = path.join(dir, 'layout.js');
@@ -26,7 +38,7 @@ for (const tool of TOOLS) {
     continue;
   }
   fs.writeFileSync(file, layoutContent(tool.slug));
-  console.log('wrote', file);
+  written += 1;
 }
 
 const dynFile = path.join(root, 'src', 'app', 'tools', '[toolSlug]', 'layout.js');
@@ -46,4 +58,5 @@ fs.writeFileSync(
     '',
   ].join('\n'),
 );
-console.log('wrote', dynFile);
+
+console.log(`Generated ${written} tool layout.js files + [toolSlug]/layout.js`);

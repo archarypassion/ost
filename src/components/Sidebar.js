@@ -102,6 +102,25 @@ export default function Sidebar({ onNavigate }) {
   return (
     <aside className="sidebar">
       <nav className="sidebar-nav">
+        <div className="sidebar-group">
+          <div className="sidebar-header">
+            <h2>OPEN SOURCE HUB</h2>
+          </div>
+          <ul>
+            <li>
+              <Link href="/directory" className="nav-link" onClick={onNavigate}>
+                <Globe size={16} className="nav-icon" />
+                <span>Software Directory</span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/directory/alternatives" className="nav-link" onClick={onNavigate}>
+                <Shuffle size={16} className="nav-icon" />
+                <span>SaaS Alternatives</span>
+              </Link>
+            </li>
+          </ul>
+        </div>
         {toolGroups.map((group) => (
           <div key={group.label} className="sidebar-group">
             <div className="sidebar-header">

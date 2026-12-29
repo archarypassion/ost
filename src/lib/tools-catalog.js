@@ -3,16 +3,19 @@
 
 export const SITE_NAME = 'opensourcetools.online';
 export const SITE_URL = 'https://www.opensourcetools.online';
-export const SITE_TAGLINE = 'Premium SEO & web diagnostics tools for modern developers and marketers.';
+export const SITE_TAGLINE =
+  'Free technical SEO diagnostics, developer utilities & open-source software directory.';
 
 /** Public contact for help, privacy questions, and abuse reports. */
 export const CONTACT_EMAIL = 'sourabhmalame@gmail.com';
 
 /** Shown on legal pages (avoid client date hydration quirks). */
-export const LEGAL_LAST_UPDATED = 'May 12, 2026';
+export const LEGAL_LAST_UPDATED = 'December 29, 2026';
 
 export const STATIC_PAGES = [
   { path: '/', priority: 1.0, changeFrequency: 'weekly' },
+  { path: '/directory', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/directory/alternatives', priority: 0.85, changeFrequency: 'weekly' },
   { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.4, changeFrequency: 'monthly' },
   { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
@@ -504,5 +507,5 @@ export function getSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL;
   if (explicit) return explicit.replace(/\/$/, '');
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL.replace(/\/$/, '')}`;
-  return 'http://localhost:3000';
+  return SITE_URL;
 }

@@ -1,28 +1,41 @@
 'use client';
 
 import Link from 'next/link';
-import { CONTACT_EMAIL, SITE_NAME, TOOLS } from '@/lib/tools-catalog';
+import { CONTACT_EMAIL, SITE_NAME } from '@/lib/tools-catalog';
 
-const footerToolsPrimary = TOOLS.slice(0, 5);
-const footerToolsSecondary = TOOLS.slice(5, 10);
+const FOOTER_DIAGNOSTIC_TOOLS = [
+  { slug: 'on-page-seo', name: 'On-Page SEO Checker' },
+  { slug: 'mobile-friendly', name: 'Mobile Friendly Test' },
+  { slug: 'schema-checker', name: 'Schema Markup Checker' },
+  { slug: 'sitemap-checker', name: 'XML Sitemap Checker' },
+  { slug: 'ssl-checker', name: 'SSL Certificate Checker' },
+];
+
+const FOOTER_DIRECTORY_LINKS = [
+  { href: '/directory', label: 'Open Source Directory' },
+  { href: '/directory/alternatives', label: 'SaaS Alternatives Matrix' },
+  { href: '/directory/sector/ai-llms', label: 'Local AI & LLMs' },
+  { href: '/directory/sector/cloud-devops', label: 'Cloud & DevOps' },
+  { href: '/directory/sector/databases', label: 'Open-Source Databases' },
+];
 
 export default function LandingSiteFooter() {
   return (
     <footer className="landing-footer">
       <div className="footer-top">
         <div className="footer-col">
-          <h4>Tools</h4>
-          {footerToolsPrimary.map((t) => (
+          <h4>SEO &amp; Web Tools</h4>
+          {FOOTER_DIAGNOSTIC_TOOLS.map((t) => (
             <Link key={t.slug} href={`/tools/${t.slug}`}>
               {t.name}
             </Link>
           ))}
         </div>
         <div className="footer-col">
-          <h4>More Tools</h4>
-          {footerToolsSecondary.map((t) => (
-            <Link key={t.slug} href={`/tools/${t.slug}`}>
-              {t.name}
+          <h4>Open Source Directory</h4>
+          {FOOTER_DIRECTORY_LINKS.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
             </Link>
           ))}
         </div>

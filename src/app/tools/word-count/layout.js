@@ -1,7 +1,18 @@
-import { buildToolMetadata } from '@/lib/tool-metadata';
+import { buildToolMetadata, buildToolJsonLd } from '@/lib/tool-metadata';
 
 export const metadata = buildToolMetadata('word-count');
 
 export default function ToolLayout({ children }) {
-  return children;
+  const jsonLd = buildToolJsonLd('word-count');
+  return (
+    <>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      {children}
+    </>
+  );
 }

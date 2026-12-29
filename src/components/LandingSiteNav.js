@@ -2,32 +2,48 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { SITE_NAME } from '@/lib/tools-catalog';
 
 function navCurrent(pathname, href) {
-  if (href === '/tools/noindex-checker') {
+  if (href === '/tools/on-page-seo') {
     return pathname.startsWith('/tools') ? 'page' : undefined;
+  }
+  if (href === '/directory') {
+    return pathname.startsWith('/directory') ? 'page' : undefined;
   }
   return pathname === href ? 'page' : undefined;
 }
 
+function subscribeTheme(callback) {
+  window.addEventListener('ost-theme-change', callback);
+  return () => window.removeEventListener('ost-theme-change', callback);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.getAttribute('data-theme') || 'light';
+}
+
+function getServerThemeSnapshot() {
+  return 'light';
+}
+
 export default function LandingSiteNav() {
   const pathname = usePathname() || '';
-  const [theme, setTheme] = useState('light');
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   useEffect(() => {
     const saved = localStorage.getItem('theme') || 'light';
-    setTheme(saved);
     document.documentElement.setAttribute('data-theme', saved);
+    window.dispatchEvent(new Event('ost-theme-change'));
   }, []);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
     localStorage.setItem('theme', next);
     document.documentElement.setAttribute('data-theme', next);
+    window.dispatchEvent(new Event('ost-theme-change'));
   };
 
   return (
@@ -37,8 +53,11 @@ export default function LandingSiteNav() {
           {SITE_NAME}
         </Link>
         <div className="landing-nav-links">
-          <Link href="/tools/noindex-checker" aria-current={navCurrent(pathname, '/tools/noindex-checker')}>
+          <Link href="/tools/on-page-seo" aria-current={navCurrent(pathname, '/tools/on-page-seo')}>
             Tools
+          </Link>
+          <Link href="/directory" aria-current={navCurrent(pathname, '/directory')}>
+            Directory
           </Link>
           <Link href="/about" aria-current={navCurrent(pathname, '/about')}>
             About
@@ -52,7 +71,7 @@ export default function LandingSiteNav() {
         <button type="button" className="theme-toggle-btn" onClick={toggleTheme} aria-label="Toggle theme">
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
         </button>
-        <Link href="/tools/noindex-checker" className="nav-cta">
+        <Link href="/tools/on-page-seo" className="nav-cta">
           Open Tools
         </Link>
       </div>

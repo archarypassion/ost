@@ -39,7 +39,6 @@ export const metadata = {
     "DNS lookup",
   ],
   authors: [{ name: SITE_NAME }],
-  alternates: { canonical: "/" },
   other: {
     "google-adsense-account": "ca-pub-8476288439860728",
   },
